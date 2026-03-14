@@ -1,0 +1,134 @@
+:root{
+    --goldColor: #f9ec31;
+}
+
+
+
+body{
+ background: #0F2027;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #2C5364, #203A43, #0F2027);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #2C5364, #203A43, #0F2027); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+#Gallery .box .item{
+width: 250px;
+height: 250px;
+margin: auto;
+position: relative;
+
+}
+#Gallery .box .item:hover  img {
+    transition-duration: .5s;
+}
+#Gallery .box .item:hover img {
+    transform: scale(1.2);
+}
+#Gallery .box .item .layout{
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, .5);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 35px;
+    opacity: 0;
+    transition-duration: .5s;
+
+}
+#Gallery .box .item:hover .layout{
+opacity: 1;
+}
+
+
+#Gallery .box .item .layout i {
+transition-duration: .5s;
+cursor: pointer;
+}
+#Gallery .box .item .layout i:hover{
+    transform: rotate(180deg);
+    color: var(--goldColor);
+
+}
+#Gallery{
+    position: relative;
+    z-index: 2;
+}
+.popup{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    z-index:1;
+transition-duration: .5s;
+background-color:rgba(0, 0, 0, .5);
+transition-property: all
+}
+.popup.active{
+    opacity: 1;
+    z-index: 3;
+}
+
+.popup .box{
+    width: 450px;
+    height: 450px;
+    position: relative;
+
+}
+.popup .box i,
+.popup .box .indicators{
+    position: absolute; 
+    font-size: 16px;
+       
+}
+.popup .box i,
+.popup .box .indicators li{
+    width: 32px;
+    height: 32px;
+    border-radius: 100%;
+    background: #0F2027;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #2C5364, #203A43, #0F2027);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #2C5364, #203A43, #0F2027); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color: var(--goldColor);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.popup .box i.close{
+    top: 20px;
+    right: 20px;
+}
+.popup .box i.next,
+.popup .box i.prev{
+    top: 50%;
+transform: translatey(-50%);
+
+    
+}
+.popup .box i.next{
+    right: 20px;
+}
+.popup .box i.prev{
+    left: 20px;
+}
+.popup .box .indicators{
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%);
+}
+.popup .box .indicators li.active{
+    background: #fff;
+box-shadow: 5px  5px  5px #000;
+}
+
+
+
